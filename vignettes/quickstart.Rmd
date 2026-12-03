@@ -59,7 +59,8 @@ meta_data <- cell_lines$meta_data
 ```
 
 
-Initially, the cells cluster by both dataset (left) and cell type (right). 
+Initially, the cells cluster by both dataset (left) and cell type (right).
+The code below defines the `do_scatter()` helper used for both plots.
 
 ```{r fig.width=5, fig.height=3, fig.align="center"}
 
