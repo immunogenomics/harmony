@@ -206,6 +206,14 @@ RunHarmony.default <- function(
         }
         
 
+        missing_batch_vars <- vapply(vars_use, function(var_use) {
+            anyNA(meta_data[[var_use]])
+        }, logical(1))
+        if (any(missing_batch_vars)) {
+            stop("Missing values in batch variables: ",
+                 paste(vars_use[missing_batch_vars], collapse = ", "))
+        }
+
         ## Pre-compute some useful statistics
         phi <- Reduce(rbind, lapply(vars_use, function(var_use) {
             res <- Matrix::sparse.model.matrix(~0 + as.factor(meta_data[[var_use]]))
