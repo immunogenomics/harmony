@@ -35,6 +35,7 @@
 #'     simple linear regression.
 #' @param max_iter Maximum number of rounds to run Harmony. One round
 #'     of Harmony involves one clustering and one correction step.
+#'     This limit does not apply to the initial k-means seeding step.
 #' @param early_stop Enable early stopping for harmony. The
 #'     harmonization process will stop when the change of objective
 #'     function between corrections drops below 1e-4
