@@ -27,11 +27,14 @@ test_that('there are no null values in the corrected embedding', {
 
 
 test_that('increasing theta decreases chi2 between Cluster and Batch assign', {
+    # Compare theta at the same cluster count and initial RNG state.
+    set.seed(1)
     obj0 <- RunHarmony(cell_lines_small$scaled_pcs, cell_lines_small$meta_data, 'dataset',
                        theta = 0, nclust = 20, max_iter = 2, return_object = TRUE,
                        verbose = FALSE)
+    set.seed(1)
     obj1 <- RunHarmony(cell_lines_small$scaled_pcs, cell_lines_small$meta_data, 'dataset',
-                       theta = 1, nclust = 5, max_iter = 2, return_object = TRUE,
+                       theta = 1, nclust = 20, max_iter = 2, return_object = TRUE,
                        verbose = FALSE)
 
     expect_gt(
