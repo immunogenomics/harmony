@@ -11,8 +11,8 @@
 #'     columns and will be inferred by the rows of meta_data.
 #' @param meta_data Either (1) Dataframe with variables to integrate
 #'     or (2) vector with labels.
-#' @param vars_use Character vector naming the columns in `meta_data` that
-#'     represent unwanted sources of variation, such as sequencing run.
+#' @param vars_use When `meta_data` is a data frame, a character vector naming
+#'     the columns that represent unwanted sources of variation, such as sequencing run.
 #'     Omit biological variables whose variation you want to preserve.
 #'     When a biological condition occurs only in one batch, Harmony cannot
 #'     distinguish that condition's effect from the batch effect.
