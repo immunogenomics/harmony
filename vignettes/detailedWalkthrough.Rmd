@@ -151,6 +151,8 @@ The rest of the parameters are described below. A few notes:
 * we set *max_iter* to 0 because in this tutorial, we don't want to actually run Harmony just yet. 
 * setting *return_object* to *TRUE* means that *harmonyObj* below is not a corrected PCA embeddings matrix. Instead, it is the full Harmony model object. We'll have a closer look into the different pieces of this object as we go!
 
+Use `vars_use` for metadata columns such as sequencing run when their differences are unwanted. Leave out biological conditions of interest, such as treatment group. If all treated samples were sequenced in one run and all controls in another, Harmony cannot separate treatment from sequencing run.
+
 
 ```{r}
 

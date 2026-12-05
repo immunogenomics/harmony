@@ -11,8 +11,11 @@
 #'     columns and will be inferred by the rows of meta_data.
 #' @param meta_data Either (1) Dataframe with variables to integrate
 #'     or (2) vector with labels.
-#' @param vars_use If meta_data is dataframe, this defined which
-#'     variable(s) to remove (character vector).
+#' @param vars_use Character vector naming the columns in `meta_data` that
+#'     represent unwanted sources of variation, such as sequencing run.
+#'     Omit biological variables whose variation you want to preserve.
+#'     When a biological condition occurs only in one batch, Harmony cannot
+#'     distinguish that condition's effect from the batch effect.
 #' @param theta Diversity clustering penalty parameter. Specify for
 #'     each variable in vars_use Default theta=2. theta=0 does not
 #'     encourage any diversity. Larger values of theta result in more
