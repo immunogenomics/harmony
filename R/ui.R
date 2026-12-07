@@ -174,6 +174,14 @@ RunHarmony.default <- function(
         ## Number of cells
         N <- nrow(meta_data)
         
+        missing_batch_vars <- vapply(vars_use, function(var_use) {
+            anyNA(meta_data[[var_use]])
+        }, logical(1))
+        if (any(missing_batch_vars)) {
+            stop("Missing values in batch variables: ",
+                 paste(vars_use[missing_batch_vars], collapse = ", "))
+        }
+
         ## Check if we need to transpose our data
         if (nrow(data_mat) == N) {
             if (verbose) {
