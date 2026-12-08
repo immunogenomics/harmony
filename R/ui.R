@@ -208,7 +208,12 @@ RunHarmony.default <- function(
 
         ## Pre-compute some useful statistics
         phi <- Reduce(rbind, lapply(vars_use, function(var_use) {
-            res <- Matrix::sparse.model.matrix(~0 + as.factor(meta_data[[var_use]]))
+            batch <- meta_data[[var_use]]
+            if (N > 1 && !anyNA(batch) && !anyDuplicated(batch)) {
+                warning(gettextf("Batch variable %s has a different label for every cell. Check that it contains batch labels.",
+                                 sQuote(var_use)), immediate. = TRUE, call. = FALSE)
+            }
+            res <- Matrix::sparse.model.matrix(~0 + as.factor(batch))
             Matrix::t(res)
         }))
 
