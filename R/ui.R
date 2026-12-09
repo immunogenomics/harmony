@@ -4,6 +4,10 @@
 #' and a categorical covariate to run the Harmony algorithm directly
 #' on cell embedding matrix.
 #'
+#' @details Harmony uses R's random number generator for cluster
+#' initialization. To reproduce a run, call `set.seed()` with the same
+#' integer immediately before each call to `RunHarmony()`.
+#'
 #' @rdname RunHarmony.default
 #' @family RunHarmony
 #' 
@@ -75,6 +79,7 @@
 #' data(cell_lines_small)
 #' pca_matrix <- cell_lines_small$scaled_pcs
 #' meta_data <- cell_lines_small$meta_data
+#' set.seed(1)
 #' harmony_embeddings <- RunHarmony(pca_matrix, meta_data, 'dataset')
 #' 
 #' ## Output is a matrix of corrected PC embeddings

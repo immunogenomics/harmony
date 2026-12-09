@@ -97,6 +97,11 @@ Use this generic with a cell embeddings matrix, a metadata table
 and a categorical covariate to run the Harmony algorithm directly
 on cell embedding matrix.
 }
+\details{
+Harmony uses R's random number generator for cluster initialization.
+To reproduce a run, call \code{set.seed()} with the same integer immediately
+before each call to \code{RunHarmony()}.
+}
 \examples{
 
 
@@ -109,6 +114,7 @@ harmony_embeddings <- RunHarmony(cell_embeddings, meta_data, 'dataset')
 data(cell_lines_small)
 pca_matrix <- cell_lines_small$scaled_pcs
 meta_data <- cell_lines_small$meta_data
+set.seed(1)
 harmony_embeddings <- RunHarmony(pca_matrix, meta_data, 'dataset')
 
 ## Output is a matrix of corrected PC embeddings
